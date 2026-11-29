@@ -36,7 +36,9 @@ function Home({ watchlist, setWatchlist }) {
     const matchesFilter =
       filter === "all" ||
       (filter === "up" && s.changePercent > 0) ||
-      (filter === "down" && s.changePercent < 0);
+      (filter === "down" && s.changePercent < 0)||
+      (filter==="stay" && s.changePercent ===0)||
+      (filter==="missing" && s.changePercent === null);
 
     return matchesSearch && matchesFilter;
   });
@@ -143,6 +145,7 @@ function Home({ watchlist, setWatchlist }) {
       {searchResult ? (
         <StockCard
           symbol={searchResult.symbol}
+          name={searchResult.name}
           price={searchResult.price}
           changePercent={searchResult.changePercent}
           watchlist={watchlist}
@@ -154,6 +157,7 @@ function Home({ watchlist, setWatchlist }) {
             filteredStocks.map((s) => (
               <StockCard
                 key={s.symbol}
+                name={s.name}
                 symbol={s.symbol}
                 price={s.price}
                 changePercent={s.changePercent}
@@ -180,9 +184,20 @@ function Home({ watchlist, setWatchlist }) {
         <button onClick={() => setFilter("down")}>
           Giảm giá
         </button>
+        <button onClick={() => setFilter("stay")}>
+          Không đổi
+        </button>
+        <button onClick={() => setFilter("missing")}>
+          Chưa có dữ liệu
+        </button>
       </div>
     </div>
   );
 }
+
+
+
+
+
 
 export default Home;
